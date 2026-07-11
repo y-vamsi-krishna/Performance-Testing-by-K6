@@ -57,17 +57,19 @@ export const options = {
 
 export default function () {
     // Step 1: Open the homepage
-    http.get("https://quickpizza.grafana.com/test.k6.io");
+    http.get(process.env.baseUrl);
 
     // Simulate user think time
     sleep(2);
 
+    const newsPage = `${process.env.baseUrl}${process.env.newsPagePath}`
     // Step 2: Visit the News page
-    http.get("https://quickpizza.grafana.com/news.php");
+    http.get(newsPage);
 
     // Simulate user think time
     sleep(2);
 
-    // Step 3: Call another endpoint
-    http.get("https://quickpizza.grafana.com/flip_coin.php");
+    const flipCoinPage = `${process.env.baseUrl}${process.env.flipCoinPagePath}`
+    // Step 3: Call Flip Coin endpoint
+    http.get(flipCoinPage);
 }
